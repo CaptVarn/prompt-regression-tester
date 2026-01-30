@@ -1,0 +1,30 @@
+{
+  "suite_name": "example_prompt_regression_suite",
+  "model": "mock",
+  "cases": [
+    {
+      "id": "welcome_email_v1",
+      "description": "Generate a friendly welcome email with a clear subject and a CTA.",
+      "prompt": "Write a welcome email to a new user joining our productivity app. Include a subject line and end with a call-to-action to set up their first project.",
+      "checks": {
+        "must_contain": ["Subject:", "set up", "project"],
+        "must_not_contain": ["lorem ipsum"],
+        "min_length": 120,
+        "max_length": 800,
+        "regex_must_match": ["(?i)subject\\s*:"]
+      }
+    },
+    {
+      "id": "bug_report_summary_v1",
+      "description": "Summarize a bug report into steps, expected, actual.",
+      "prompt": "Summarize this bug report into: Steps to Reproduce, Expected Result, Actual Result.\nBug: App crashes when clicking Save with an empty title field.",
+      "checks": {
+        "must_contain": ["Steps to Reproduce", "Expected Result", "Actual Result"],
+        "must_not_contain": ["I cannot", "I can't"],
+        "min_length": 80,
+        "max_length": 600
+      }
+    }
+  ]
+}
+
